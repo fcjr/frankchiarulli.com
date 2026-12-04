@@ -402,6 +402,20 @@ export function WysiwygEditor({
     });
   };
 
+  const replaceSourceSelection = (text: string) => {
+    const ta = sourceRef.current;
+    if (!ta) return;
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    setSourceText(sourceText.slice(0, start) + text + sourceText.slice(end));
+    markDirty();
+    requestAnimationFrame(() => {
+      ta.focus();
+      const pos = start + text.length;
+      ta.setSelectionRange(pos, pos);
+    });
+  };
+
   const getSelectedText = (): string => {
     if (mode === "visual") {
       return activeHandleRef.current?.getSelectionText() ?? "";
@@ -1449,7 +1463,7 @@ export function WysiwygEditor({
                   if (mode === "visual") {
                     activeHandleRef.current?.insertLink(text, url, false);
                   } else {
-                    insertIntoSource(`[${text}](${url})`);
+                    replaceSourceSelection(`[${text}](${url})`);
                   }
                   setModal(null);
                 }}
@@ -1496,7 +1510,7 @@ export function WysiwygEditor({
                   if (mode === "visual") {
                     activeHandleRef.current?.insertLink(part, url, true);
                   } else {
-                    insertIntoSource(`[\`${part}\`](${url})`);
+                    replaceSourceSelection(`[\`${part}\`](${url})`);
                   }
                   setModal(null);
                 }}
@@ -1542,7 +1556,7 @@ export function WysiwygEditor({
                   if (mode === "visual") {
                     activeHandleRef.current?.insertTerm(label, tip, modal.existingEl);
                   } else {
-                    insertIntoSource(`<Term tip="${tip.replace(/"/g, "&quot;")}">${label}</Term>`);
+                    replaceSourceSelection(`<Term tip="${tip.replace(/"/g, "&quot;")}">${label}</Term>`);
                   }
                   setModal(null);
                 }}

@@ -316,6 +316,10 @@ export function parseMdxToBlocks(markdown: string): Block[] {
     blocks.push({ id: makeBlockId(), type: "paragraph", text: pLines.join("\n") });
   }
 
+  if (blocks.length === 0) {
+    blocks.push({ id: makeBlockId(), type: "paragraph", text: "" });
+  }
+
   return blocks;
 }
 

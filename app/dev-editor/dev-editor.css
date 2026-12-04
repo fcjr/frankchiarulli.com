@@ -291,6 +291,9 @@
 
 /* Inline rich text editing */
 .wysiwyg-richtext {
+    /* Must be block: the paragraph editor is an inline <span>, and an empty
+       inline element has no box to click (min-height only applies to blocks). */
+    display: block;
     outline: none;
     min-height: 1.4em;
     word-break: break-word;
